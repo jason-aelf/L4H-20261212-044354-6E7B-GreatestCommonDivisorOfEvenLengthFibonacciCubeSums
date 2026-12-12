@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-044354-6E7B-GreatestCommonDivisorOfEvenLengthFibonacciCubeSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive even integer $k$, define\n\n$$\n\\mathcal F^3(k)=\\gcd\\left\\{\\sum_{i=1}^{k}F_{t+i}^{\\,3}:t\\in\\mathbb Z_{\\ge 0}\\right\\},\n\\qquad\nD_k=\\gcd\\bigl(F_{k+1}^{\\,3}-1,F_{k+2}^{\\,3}-1\\bigr).\n$$\n\nDoes the formula proposed by Mbirika and Spilker hold for every such $k$?\n\n$$\n\\mathcal F^3(k)=\n\\begin{cases}\nD_k,& \\text{if }6\\mid k,\\\\\n\\dfrac{1}{2}D_k,& \\text{if }6\\nmid k.\n\\end{cases}\n$$",
+          "title": "Greatest common divisor of sums of consecutive Fibonacci cubes at even lengths",
+          "value": "The conjecture asks whether two Fibonacci cubes determine the greatest common divisor of every translated sum of consecutive cubes at an even length, with a factor that depends on divisibility of the length by six."
+        },
+        "zh": {
+          "statement": "对正偶数 $k$，定义\n\n$$\n\\mathcal F^3(k)=\\gcd\\left\\{\\sum_{i=1}^{k}F_{t+i}^{\\,3}:t\\in\\mathbb Z_{\\ge 0}\\right\\},\n\\qquad\nD_k=\\gcd\\bigl(F_{k+1}^{\\,3}-1,F_{k+2}^{\\,3}-1\\bigr).\n$$\n\nMbirika 与 Spilker 提出的下列公式是否对每个这样的 $k$ 都成立？\n\n$$\n\\mathcal F^3(k)=\n\\begin{cases}\nD_k,& \\text{若 }6\\mid k,\\\\\n\\dfrac{1}{2}D_k,& \\text{若 }6\\nmid k.\n\\end{cases}\n$$",
+          "title": "偶数长度的连续斐波那契数立方和的最大公约数",
+          "value": "这个猜想询问，偶数长度的所有平移窗口的斐波那契立方和，其最大公约数能否由两个斐波那契数的立方给出，并按六是否整除窗口长度调整因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "Section Six, subsection on extension to higher powers, Question Six dot One, first displayed conjecture on page fourteen",
+        "path": "README.md",
+        "prior_credit": "Mbirika and Spilker proposed the cubic formula. They cite Guyer and Mbirika for the first-power formula and their own Theorem Three dot Eleven for the square formula.",
+        "revision": "a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
+        "sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f"
+      },
+      "state": "preparing",
+      "target_digest": "cb7a2a4e18f12fcae7d327c66d1a02e1346c5e78b1a106beb86ae26ee18a4676"
+    }
+  }
 }
