@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive even integer $k$, define",
+      "id": "even-length",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → 2 ∣ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence is determined by $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for every nonnegative integer $j$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "(Finset.Icc 1 k).sum (fun i : ℕ => Nat.fib (t + i) ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal F^3(k)=\\gcd\\left\\{\\sum_{i=1}^{k}F_{t+i}^{\\,3}:t\\in\\mathbb Z_{\\ge 0}\\right\\},",
+      "id": "all-shift-window-gcd",
+      "lean_fragment": "Nat.setGcd (Set.range (fun t : ℕ =>\n      (Finset.Icc 1 k).sum (fun i : ℕ => Nat.fib (t + i) ^ 3)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_k=\\gcd\\bigl(F_{k+1}^{\\,3}-1,F_{k+2}^{\\,3}-1\\bigr).",
+      "id": "endpoint-gcd",
+      "lean_fragment": "Nat.gcd (Nat.fib (k + 1) ^ 3 - 1) (Nat.fib (k + 2) ^ 3 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the formula proposed by Mbirika and Spilker hold for every such $k$?\n\n$$\n\\mathcal F^3(k)=\n\\begin{cases}\nD_k,& \\text{if }6\\mid k,\\\\\n\\dfrac{1}{2}D_k,& \\text{if }6\\nmid k.\n\\end{cases}\n$$",
+      "id": "piecewise-equality",
+      "lean_fragment": "(windowGcd : ℚ) =\n      if 6 ∣ k then (endpointGcd : ℚ) else (endpointGcd : ℚ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the first cubic conjecture as an equality for every positive even window length. It uses every nonnegative shift and takes exactly half of the endpoint greatest common divisor when six does not divide the length.",
+      "credit": "aBa Mbirika and Jürgen Spilker proposed this Fibonacci cube conjecture in the first display on page fourteen of their January twenty twenty-three preprint revision. The paper credits Guyer and Mbirika for the first-power formula and gives the square formula in its own Theorem Three dot Eleven.",
+      "motivation": "The paper asks whether formulas for greatest common divisors of consecutive Fibonacci sums and sums of squares extend to sums of cubes at positive even lengths.",
+      "statement": "For a positive even integer $k$, define\n\n$$\n\\mathcal F^3(k)=\\gcd\\left\\{\\sum_{i=1}^{k}F_{t+i}^{\\,3}:t\\in\\mathbb Z_{\\ge 0}\\right\\},\n\\qquad\nD_k=\\gcd\\bigl(F_{k+1}^{\\,3}-1,F_{k+2}^{\\,3}-1\\bigr).\n$$\n\nDoes the formula proposed by Mbirika and Spilker hold for every such $k$?\n\n$$\n\\mathcal F^3(k)=\n\\begin{cases}\nD_k,& \\text{if }6\\mid k,\\\\\n\\dfrac{1}{2}D_k,& \\text{if }6\\nmid k.\n\\end{cases}\n$$",
+      "title": "Greatest common divisor of sums of consecutive Fibonacci cubes at even lengths"
+    },
+    "zh": {
+      "contribution": "本条把第一条立方猜想写成对每个正偶数窗口长度成立的等式。窗口平移遍历所有非负整数，六不整除长度时取端点最大公约数的精确一半。",
+      "credit": "aBa Mbirika 与 Jürgen Spilker 在二〇二三年一月修订版预印本第十四页的第一条公式中提出斐波那契立方猜想。一次幂背景公式归功于 Guyer 与 Mbirika，平方公式见本论文定理三点十一。",
+      "motivation": "论文已有连续斐波那契数之和及其平方和的最大公约数公式，作者进一步询问这些结果能否推广到正偶数长度的立方和。",
+      "statement": "对正偶数 $k$，定义\n\n$$\n\\mathcal F^3(k)=\\gcd\\left\\{\\sum_{i=1}^{k}F_{t+i}^{\\,3}:t\\in\\mathbb Z_{\\ge 0}\\right\\},\n\\qquad\nD_k=\\gcd\\bigl(F_{k+1}^{\\,3}-1,F_{k+2}^{\\,3}-1\\bigr).\n$$\n\nMbirika 与 Spilker 提出的下列公式是否对每个这样的 $k$ 都成立？\n\n$$\n\\mathcal F^3(k)=\n\\begin{cases}\nD_k,& \\text{若 }6\\mid k,\\\\\n\\dfrac{1}{2}D_k,& \\text{若 }6\\nmid k.\n\\end{cases}\n$$",
+      "title": "偶数长度的连续斐波那契数立方和的最大公约数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-044354-6E7B-GreatestCommonDivisorOfEvenLengthFibonacciCubeSums",
+  "review_scope": {
+    "boundary_cases": "The first shift is zero and the smallest admissible length is two. Length six exercises the other branch. Endpoint cubes are at least one throughout this domain, so each subtraction is exact.",
+    "correspondence": {
+      "conclusion": "The full window gcd is proposed to equal the endpoint gcd for lengths divisible by six and exactly half that value for the remaining even lengths.",
+      "correspondence": "The natural Fibonacci function, closed summation interval, range gcd, endpoint gcd and rational branch equality together reproduce the printed formula.",
+      "definitions": "Section One supplies all nonnegative shifts and the gcd convention. Definition Two dot One fixes the Fibonacci seeds and recurrence. The first cubic display fixes the two endpoint differences.",
+      "hypotheses": "The target uses every positive even natural length and every natural shift. The Fibonacci sequence is fixed by the source initial values.",
+      "reviewer": "site-review-LtGv_lD671jCkaPWOAYvlAdVza9pJZ8i3zZ9kJf50gM",
+      "scope": "The first displayed conjecture in Question Six dot One is independently stated for Fibonacci cubes. The following Lucas formula, higher-power extension and seed normalization are separate questions.",
+      "source_statement": "Page fourteen of the January twenty twenty-three revision displays the original authors’ conjecture for Fibonacci cubes at all even window lengths."
+    },
+    "dependencies": "The frozen proposition uses Mathlib’s natural Fibonacci function, the closed finite interval, the range and set gcd, the natural endpoint gcd and rational arithmetic.",
+    "domains": "Window lengths and translations are natural numbers, with positivity and evenness on window lengths. The Fibonacci values and gcds are nonnegative integers whose final equality is taken in the rationals.",
+    "nonvacuity": "Both branches have admissible even lengths and every shift family contains the positive window at shift zero. At length two, the first two window values are two and nine.",
+    "preparer": "site-publication-a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
+    "reviewer": "site-review-LtGv_lD671jCkaPWOAYvlAdVza9pJZ8i3zZ9kJf50gM",
+    "source_sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f",
+    "target_digest": "cb7a2a4e18f12fcae7d327c66d1a02e1346c5e78b1a106beb86ae26ee18a4676"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "Section Six, subsection on extension to higher powers, Question Six dot One, first displayed conjecture on page fourteen",
+    "path": "README.md",
+    "prior_credit": "Mbirika and Spilker proposed the cubic formula. They cite Guyer and Mbirika for the first-power formula and their own Theorem Three dot Eleven for the square formula.",
+    "revision": "a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
+    "sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f"
+  },
+  "source_digest": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f",
+  "sources": {
+    "README.md": {
+      "sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → 2 ∣ k →\n    let windowGcd := Nat.setGcd (Set.range (fun t : ℕ =>\n      (Finset.Icc 1 k).sum (fun i : ℕ => Nat.fib (t + i) ^ 3)))\n    let endpointGcd := Nat.gcd (Nat.fib (k + 1) ^ 3 - 1) (Nat.fib (k + 2) ^ 3 - 1)\n    (windowGcd : ℚ) =\n      if 6 ∣ k then (endpointGcd : ℚ) else (endpointGcd : ℚ) / 2\n",
+    "state": "preparing",
+    "target_digest": "cb7a2a4e18f12fcae7d327c66d1a02e1346c5e78b1a106beb86ae26ee18a4676"
+  },
+  "target_id": "proposition"
+}

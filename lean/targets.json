@@ -24,6 +24,30 @@
           "value": "这个猜想询问，偶数长度的所有平移窗口的斐波那契立方和，其最大公约数能否由两个斐波那契数的立方给出，并按六是否整除窗口长度调整因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The first shift is zero and the smallest admissible length is two. Length six exercises the other branch. Endpoint cubes are at least one throughout this domain, so each subtraction is exact.",
+        "correspondence": {
+          "conclusion": "The full window gcd is proposed to equal the endpoint gcd for lengths divisible by six and exactly half that value for the remaining even lengths.",
+          "correspondence": "The natural Fibonacci function, closed summation interval, range gcd, endpoint gcd and rational branch equality together reproduce the printed formula.",
+          "definitions": "Section One supplies all nonnegative shifts and the gcd convention. Definition Two dot One fixes the Fibonacci seeds and recurrence. The first cubic display fixes the two endpoint differences.",
+          "hypotheses": "The target uses every positive even natural length and every natural shift. The Fibonacci sequence is fixed by the source initial values.",
+          "reviewer": "site-review-LtGv_lD671jCkaPWOAYvlAdVza9pJZ8i3zZ9kJf50gM",
+          "scope": "The first displayed conjecture in Question Six dot One is independently stated for Fibonacci cubes. The following Lucas formula, higher-power extension and seed normalization are separate questions.",
+          "source_statement": "Page fourteen of the January twenty twenty-three revision displays the original authors’ conjecture for Fibonacci cubes at all even window lengths."
+        },
+        "dependencies": "The frozen proposition uses Mathlib’s natural Fibonacci function, the closed finite interval, the range and set gcd, the natural endpoint gcd and rational arithmetic.",
+        "domains": "Window lengths and translations are natural numbers, with positivity and evenness on window lengths. The Fibonacci values and gcds are nonnegative integers whose final equality is taken in the rationals.",
+        "evidence": {
+          "audit_sha256": "325b3694f02d08080fee69f08713ed008d713cab2d07440a6c1495bda58fabaa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26f0b51e8cc7b893079c0bad64350c188b71259202c5274e3411d7f768436521"
+        },
+        "nonvacuity": "Both branches have admissible even lengths and every shift family contains the positive window at shift zero. At length two, the first two window values are two and nine.",
+        "preparer": "site-publication-a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
+        "reviewer": "site-review-LtGv_lD671jCkaPWOAYvlAdVza9pJZ8i3zZ9kJf50gM",
+        "source_sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f",
+        "target_digest": "cb7a2a4e18f12fcae7d327c66d1a02e1346c5e78b1a106beb86ae26ee18a4676"
+      },
       "source": {
         "authors": [
           "aBa Mbirika",
@@ -35,7 +59,7 @@
         "revision": "a37de74ed6ff1e2c7fc025aeb08a3ec4c3e812ed",
         "sha256": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb7a2a4e18f12fcae7d327c66d1a02e1346c5e78b1a106beb86ae26ee18a4676"
     }
   }
