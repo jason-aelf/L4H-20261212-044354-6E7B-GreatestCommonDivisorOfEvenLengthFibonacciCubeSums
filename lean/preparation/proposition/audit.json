@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero fails positivity, and length one fails evenness. Length two is the least admissible length.",
+      "clause": "even-length",
+      "conclusion": "Every admissible length must satisfy the displayed equality. The length conditions are premises shared by both branches.",
+      "definitions": "Natural-number divisibility by two expresses evenness. The order condition requires a length of at least one.",
+      "dependencies": "The length assumptions use Mathlib natural-number order and divisibility, which represent the corresponding integer tests on positive lengths.",
+      "hypotheses": "The two implications require positivity and evenness jointly, before either branch of the displayed equality is considered.",
+      "nonvacuity": "Lengths two and six both meet the domain conditions. They instantiate the two divisibility branches of the proposed equality.",
+      "quantifiers": "The universal binder ranges over natural lengths and covers every positive even integer singled out by the conjecture.",
+      "scope_and_credit": "The opening of Question Six dot One and the lead-in to the displays restrict the conjectures to even lengths. Section One supplies the positive window-length convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-index term fixes the recurrence. At the first shift and window index the sum starts with the first Fibonacci term.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The two gcd expressions refer to the same Fibonacci sequence. Each window term and endpoint Fibonacci term is cubed.",
+      "definitions": "Mathlib natural Fibonacci has initial values zero and one and gives each subsequent term as the sum of the previous two.",
+      "dependencies": "The canonical Mathlib Fibonacci function supplies the recurrence in the finite sum and in both endpoint expressions.",
+      "hypotheses": "Standard Fibonacci initial values fix the sequence throughout. The Lean formula introduces no free recurrence coefficients or seeds.",
+      "nonvacuity": "The fixed initial values and recurrence determine all required terms. They give first and second terms equal to one.",
+      "quantifiers": "Definition Two dot One fixes a single Fibonacci sequence. The recurrence applies at every successive nonnegative index.",
+      "scope_and_credit": "The sequence is the Fibonacci specialization in Definition Two dot One, used in the first display of the authors’ cubic conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift zero starts at Fibonacci index one. The interval includes the first and last indices of every window.",
+      "clause": "all-shift-window-gcd",
+      "conclusion": "The left-hand quantity is the gcd of the entire family of consecutive Fibonacci cube sums at the fixed length.",
+      "definitions": "The natural set gcd of the range takes the gcd of every resulting window sum. Each summand cubes a single Fibonacci term.",
+      "dependencies": "The set range supplies the full family. The closed finite interval and natural set gcd supply the sum and its nonnegative gcd.",
+      "hypotheses": "Window length is positive and even. The natural shift is unrestricted, so zero and arbitrarily large shifts occur.",
+      "nonvacuity": "The range contains a window at shift zero for every admissible length. Its sum is positive because it includes the cube of one.",
+      "quantifiers": "For each admissible length, the range includes every natural shift. Each shift sums over all indices from one through the length.",
+      "scope_and_credit": "Section One defines the translated windows and their gcd convention. The first display on page fourteen changes the summand power to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least admissible length, the endpoint indices are three and four. The corresponding differences are seven and twenty-six.",
+      "clause": "endpoint-gcd",
+      "conclusion": "The binary natural gcd equals the endpoint quantity used in both branches of the original printed conjecture.",
+      "definitions": "The two gcd inputs are the cubes at indices one and two beyond the length, each diminished by one after cubing.",
+      "dependencies": "Natural-number subtraction agrees with ordinary subtraction on these inputs because the two cubes are at least one.",
+      "hypotheses": "Positive lengths place both endpoint indices at or beyond index two, where Fibonacci terms are at least one.",
+      "nonvacuity": "Both endpoint differences are defined for every admissible length, and length two already gives a positive endpoint gcd.",
+      "quantifiers": "The endpoint gcd is formed once at each admissible length. Its two inputs depend solely on that length.",
+      "scope_and_credit": "The first display on page fourteen uses an endpoint correction of one in each argument, together with the Fibonacci sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two falls in the half branch and has endpoint gcd one, so the branch value is the rational number one half.",
+      "clause": "piecewise-equality",
+      "conclusion": "The proposed value is the endpoint gcd when the length is divisible by six and exactly half the endpoint gcd otherwise.",
+      "definitions": "The equality compares the full window gcd with the endpoint gcd in the rationals. The second branch divides the rational endpoint gcd by two.",
+      "dependencies": "The natural divisibility test selects the branch. Rational coercion precedes division, preserving the printed factor even when the endpoint gcd is odd.",
+      "hypotheses": "Divisibility by six selects the first branch, and failure of that divisibility selects the second. Both branch tests apply within the same positive even domain.",
+      "nonvacuity": "Length six reaches the first branch. Length two reaches the second, with the first two windows already forcing the full gcd to be one.",
+      "quantifiers": "The equality is asserted for every positive even length. A single admissible length with unequal sides refutes that assertion.",
+      "scope_and_credit": "The original authors present this equality as the first conjecture on page fourteen. The universal equality is the proposition whose truth is asked.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26f0b51e8cc7b893079c0bad64350c188b71259202c5274e3411d7f768436521",
+  "repository": "lean4human/L4H-20261212-044354-6E7B-GreatestCommonDivisorOfEvenLengthFibonacciCubeSums",
+  "reviewer_operation": "site-review-LtGv_lD671jCkaPWOAYvlAdVza9pJZ8i3zZ9kJf50gM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors introduce all translated windows on pages one and two, fix the Fibonacci recurrence and initial values in Definition Two dot One, and state the two branches of the first cubic conjecture on page fourteen. The five anchored clauses cover its positive even length domain, single Fibonacci sequence, full shift family, two endpoint differences, and universal equality with exact halving. The adjacent Lucas conjecture, general higher-power extension and seed normalization have separate scopes.",
+  "source_digest": "4cdbc8cacd078ba77f20a31268991cd8f702c51f9482a0710f17efd3f9ce742f",
+  "target_id": "proposition"
+}
